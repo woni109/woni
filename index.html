@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>길동이의 코딩 일기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">길동이의 코딩 일기</h1>
+      <nav class="nav">
+        <a href="#home" class="nav-link active" data-section="home">홈</a>
+        <a href="#write" class="nav-link" data-section="write">일기쓰기</a>
+        <a href="#list" class="nav-link" data-section="list">목록</a>
+      </nav>
+      <div class="header-controls">
+        <div class="font-controls">
+          <button type="button" id="font-decrease" class="btn btn-small" title="글자 작게">A-</button>
+          <button type="button" id="font-increase" class="btn btn-small" title="글자 크게">A+</button>
+        </div>
+        <button type="button" id="dark-mode-toggle" class="btn btn-toggle" aria-label="다크모드 전환">
+          <span class="toggle-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 홈 섹션 -->
+    <section id="home" class="section section-active">
+      <div class="container">
+        <h2>안녕하세요, 길동이입니다!</h2>
+        <p class="intro">
+          이곳은 제 코딩 공부 과정을 기록하는 일기장입니다.<br>
+          매일 배운 것, 고민한 것, 해결한 것들을 차곡차곡 적어보려고 합니다.
+        </p>
+        <div class="home-stats">
+          <div class="stat-card">
+            <span class="stat-number" id="diary-count">0</span>
+            <span class="stat-label">작성한 일기</span>
+          </div>
+        </div>
+        <a href="#write" class="btn btn-primary nav-link" data-section="write">첫 일기 쓰러 가기</a>
+      </div>
+    </section>
+
+    <!-- 일기쓰기 섹션 -->
+    <section id="write" class="section">
+      <div class="container">
+        <h2>일기 쓰기</h2>
+        <form id="diary-form" class="diary-form">
+          <div class="form-group">
+            <label for="diary-title">제목</label>
+            <input type="text" id="diary-title" name="title" placeholder="오늘의 제목을 입력하세요" required>
+          </div>
+          <div class="form-group">
+            <label for="diary-date">날짜</label>
+            <input type="date" id="diary-date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="diary-content">내용</label>
+            <textarea id="diary-content" name="content" rows="10" placeholder="오늘 배운 것, 느낀 점을 자유롭게 적어보세요..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">저장하기</button>
+            <button type="reset" class="btn btn-secondary">초기화</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 목록 섹션 -->
+    <section id="list" class="section">
+      <div class="container">
+        <h2>일기 목록</h2>
+        <div id="diary-list" class="diary-list">
+          <p class="empty-message">아직 작성된 일기가 없습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 일기 상세 모달 -->
+  <div id="diary-modal" class="modal" aria-hidden="true">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="닫기">&times;</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-date" class="modal-date"></p>
+      <div id="modal-body" class="modal-body"></div>
+      <button type="button" id="modal-delete" class="btn btn-danger">삭제하기</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 길동이의 코딩 일기</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
